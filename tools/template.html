@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__SUBJECT__: __TITLE__ – 4th Grade Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f2f7ff;--card:#fff;--ink:#22263a;--muted:#646a80;--blue:#3a6fd8;--blue-d:#2a55ad;--green:#2fa36b;--green-d:#23804f;
+    --red:#e0524a;--yellow:#ffc93c;--purple:#7b5ad6;--line:#dde6f5}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika","Trebuchet MS",system-ui,sans-serif}
+  body{padding:14px 12px 40px}
+  .wrap{max-width:720px;margin:0 auto}
+  header{text-align:center}
+  h1{font-size:1.75rem;margin:4px 0 2px}
+  .sub{color:var(--muted)}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:14px 0 16px;flex-wrap:wrap}
+  .tab{border:none;border-radius:999px;padding:11px 20px;font:inherit;font-size:1.12rem;font-weight:700;background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--line);cursor:pointer}
+  .tab.on{background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--blue-d)}
+  .card{background:var(--card);border-radius:22px;padding:20px 16px;box-shadow:0 4px 0 var(--line);text-align:center}
+  .emoji{font-size:3.6rem;line-height:1.1}
+  .term{font-size:2rem;font-weight:700;margin:6px 0 4px;line-height:1.2}
+  .meaning{font-size:1.25rem;margin:10px 0 6px}
+  .ex{font-size:1.1rem;color:var(--muted);margin:4px 0 12px}
+  .grp{display:inline-block;background:#ece6ff;color:var(--purple);border-radius:999px;padding:3px 12px;font-size:.95rem}
+  .btn{border:none;border-radius:16px;padding:12px 20px;font:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-d);margin:6px 4px;touch-action:manipulation}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--blue-d)}
+  .btn.alt{background:#fff;color:var(--blue);box-shadow:0 4px 0 var(--line);border:2px solid #d5e1f7}
+  .btn.go{background:var(--green);box-shadow:0 4px 0 var(--green-d)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px}
+  .progress{color:var(--muted);font-size:1rem;margin-bottom:6px}
+  .bar{height:12px;background:#e3eaf7;border-radius:999px;overflow:hidden;margin:4px auto 14px;max-width:420px}
+  .bar>div{height:100%;background:var(--yellow);transition:width .3s}
+  .dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .dot{width:11px;height:11px;border-radius:50%;background:#d3dcec;border:none;padding:0;cursor:pointer}
+  .dot.on{background:var(--blue)}
+  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .game{border:none;border-radius:20px;padding:18px 14px;background:#fff;box-shadow:0 4px 0 var(--line);cursor:pointer;font:inherit;text-align:center;color:var(--ink)}
+  .game .gi{font-size:2.4rem}.game .gt{font-size:1.25rem;font-weight:700;margin-top:4px}.game .gd{color:var(--muted);font-size:.98rem;margin-top:4px}
+  .choices{display:grid;gap:10px;margin:14px auto 6px;max-width:520px}
+  .choice{border:2px solid #d5e1f7;background:#fff;border-radius:14px;padding:13px 14px;font:inherit;font-size:1.1rem;text-align:left;cursor:pointer;color:var(--ink);touch-action:manipulation}
+  .choice.right{border-color:var(--green);background:#e7f7ee}
+  .choice.wrong{border-color:var(--red);background:#fdeceb}
+  .feedback{font-size:1.3rem;min-height:1.8em;margin:8px 0}
+  .ok{color:var(--green)} .no{color:var(--red)}
+  .match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;text-align:left}
+  .mcol{display:grid;gap:10px;align-content:start}
+  .mi{border:2px solid #d5e1f7;background:#fff;border-radius:14px;padding:11px 10px;font:inherit;font-size:1rem;cursor:pointer;text-align:left;color:var(--ink);min-height:54px;touch-action:manipulation}
+  .mi.term{font-weight:700;font-size:1.05rem;margin:0}
+  .mi.sel{border-color:var(--blue);background:#e8f0ff}
+  .mi.done{border-color:var(--green);background:#e7f7ee;opacity:.6;cursor:default}
+  .mi.bad{animation:shake .4s;border-color:var(--red)}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .blankline{font-size:1.5rem;font-weight:700;margin:12px 0;line-height:1.4}
+  .blankline .gap{display:inline-block;min-width:120px;border-bottom:3px solid var(--purple);color:var(--purple)}
+  .bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+  .chip{border:none;border-radius:12px;padding:10px 14px;font:inherit;font-size:1.1rem;font-weight:700;background:#fff3cf;box-shadow:0 3px 0 #ecd28c;cursor:pointer;color:var(--ink)}
+  .timer{font-size:2rem;font-weight:700;color:var(--purple)}
+  .stars{font-size:2.6rem;margin:6px 0}
+  .score{font-size:1.8rem;font-weight:700}
+  .results{text-align:left;max-width:520px;margin:12px auto 0;padding:0;list-style:none}
+  .results li{font-size:1.05rem;padding:8px 6px;border-bottom:2px solid #edf1f8}
+  .preamble{font-size:1.15rem;line-height:1.7;text-align:left;margin:10px 0}
+  .preamble b{color:var(--blue-d)}
+  .hidden{display:none!important}
+  .note{color:var(--muted);font-size:.92rem;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧠 __TITLE__</h1>
+    <div class="sub">4th Grade __SUBJECT__ · __DATE__</div>
+  </header>
+  <nav class="tabs">
+    <button class="tab on" data-view="learn">📖 Learn</button>
+    <button class="tab" data-view="practice">🎮 Practice</button>
+    <button class="tab" data-view="quiz">📝 Quiz</button>
+  </nav>
+  <section id="learn"><div class="card" id="learnCard"></div><div class="dots" id="dots"></div></section>
+  <section id="practice" class="hidden">
+    <div id="menu" class="games">
+      <button class="game" data-game="match"><div class="gi">🔗</div><div class="gt">Match-up</div><div class="gd">Tap a word, then tap its meaning.</div></button>
+      <button class="game" data-game="blank"><div class="gi">✏️</div><div class="gt">Fill in the Blank</div><div class="gd">Finish each purpose of government.</div></button>
+      <button class="game" data-game="scenario"><div class="gi">🕵️</div><div class="gt">Which Purpose?</div><div class="gd">Read what's happening and pick the purpose.</div></button>
+      <button class="game" data-game="speed"><div class="gi">⚡</div><div class="gt">Speed Round</div><div class="gd">How many can you get in 60 seconds?</div></button>
+    </div>
+    <div id="gameArea" class="card hidden"></div>
+  </section>
+  <section id="quiz" class="hidden"><div class="card" id="quizCard"></div></section>
+  <div class="note">Made from the class study guide by a parent volunteer. Tap 🔊 to hear any card.<br><a href="../" style="color:#3a6fd8">All practice guides →</a></div>
+</div>
+<script>
+const DATA = __DATA__;
+const AUD = __AUDIO__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const cheers=['🎉 Great job!','🌟 You got it!','🙌 Nice!','🚀 Awesome!','💯 Correct!'];
+const cheer=()=>cheers[Math.floor(Math.random()*cheers.length)];
+const ALL=[]; DATA.groups.forEach(g=>g.items.forEach(it=>ALL.push(Object.assign({g:g.name},it))));
+const PURPOSES=ALL.filter(x=>x.blank);
+
+/* audio */
+const player=new Audio();
+function play(key){ try{ if(!AUD[key]) return; player.pause(); player.src=AUD[key]; const p=player.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+function stop(){ try{player.pause();}catch(e){} }
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  ['learn','practice','quiz'].forEach(v=>$(v).classList.toggle('hidden',v!==b.dataset.view));
+  stop(); if(b.dataset.view==='practice') showMenu(); if(b.dataset.view==='quiz') quizIntro();
+});
+
+/* LEARN: card 0 = the Preamble, then every item */
+let li=0; const NL=ALL.length+1;
+function hl(text){ let t=esc(text); PURPOSES.forEach(p=>{ const w=p.blank==='defense'?'defence':p.blank; t=t.replace(new RegExp('\\b('+w+')\\b'),'<b>$1</b>'); }); return t.replace(/\b(Posterity)\b/,'<b>$1</b>'); }
+function renderLearn(){
+  let h='';
+  if(li===0){
+    h=`<div class="progress">Start here</div><div class="emoji">📜</div><div class="term">${esc(DATA.intro.heading)}</div>
+       <div class="preamble">${hl(DATA.intro.text)}</div>
+       <div class="row"><button class="btn" id="hear">🔊 Hear it</button></div>`;
+  } else {
+    const o=ALL[li-1];
+    h=`<div class="progress">Card ${li} of ${ALL.length}</div><span class="grp">${esc(o.g)}</span>
+       <div class="emoji">${o.e}</div><div class="term">${esc(o.t)}</div>
+       <div class="meaning"><b>Meaning:</b> ${esc(o.m)}</div>
+       ${o.ex?`<div class="ex">“${esc(o.ex)}”</div>`:o.scn?`<div class="ex">Example: ${esc(o.scn)}</div>`:''}
+       <div class="row"><button class="btn" id="hear">🔊 Hear it</button></div>`;
+  }
+  h+=`<div class="row" style="margin-top:10px"><button class="btn alt" id="prev" ${li===0?'disabled':''}>◀ Back</button><button class="btn go" id="next">${li===NL-1?'Start over ↺':'Next ▶'}</button></div>`;
+  $('learnCard').innerHTML=h;
+  $('hear').onclick=()=>play(li===0?'_intro':ALL[li-1].t);
+  $('prev').onclick=()=>{if(li>0){li--;renderLearn();}};
+  $('next').onclick=()=>{li=(li+1)%NL;renderLearn();};
+  $('dots').innerHTML=Array.from({length:NL},(_,i)=>`<button class="dot ${i===li?'on':''}" data-i="${i}" aria-label="Card ${i}"></button>`).join('');
+  $('dots').querySelectorAll('.dot').forEach(d=>d.onclick=()=>{li=+d.dataset.i;renderLearn();});
+}
+
+/* PRACTICE */
+function showMenu(){ $('menu').classList.remove('hidden'); $('gameArea').classList.add('hidden'); clearInterval(speedTimer); }
+document.querySelectorAll('.game').forEach(b=>b.onclick=()=>{ $('menu').classList.add('hidden'); $('gameArea').classList.remove('hidden'); ({match:startMatch,blank:startBlank,scenario:startScenario,speed:startSpeed})[b.dataset.game](); });
+const back=()=>`<div class="row" style="justify-content:flex-start"><button class="btn alt" id="bk" style="font-size:.95rem;padding:7px 12px">◀ Games</button></div>`;
+const wireBack=()=>{$('bk').onclick=showMenu;};
+function done(msg,again){ $('gameArea').innerHTML=back()+`<div class="emoji">🏆</div><div class="score">${msg}</div><div class="row"><button class="btn go" id="again">Play again</button></div>`; wireBack(); $('again').onclick=again; }
+
+/* Match-up: rounds of 4 */
+function startMatch(){
+  const rounds=[]; const pool=shuffle(ALL); for(let i=0;i<pool.length;i+=4) rounds.push(pool.slice(i,i+4));
+  let r=0, miss=0;
+  function round(){
+    const set=rounds[r]; const terms=shuffle(set), means=shuffle(set); let sel=null, left=set.length;
+    $('gameArea').innerHTML=back()+`<div class="progress">Round ${r+1} of ${rounds.length}</div><div class="match"><div class="mcol" id="mt"></div><div class="mcol" id="mm"></div></div><div class="feedback" id="fb"></div>`;
+    wireBack();
+    $('mt').innerHTML=terms.map(o=>`<button class="mi term" data-k="${esc(o.t)}">${o.e} ${esc(o.t)}</button>`).join('');
+    $('mm').innerHTML=means.map(o=>`<button class="mi" data-k="${esc(o.t)}">${esc(o.m)}</button>`).join('');
+    $('mt').querySelectorAll('.mi').forEach(b=>b.onclick=()=>{ if(b.classList.contains('done'))return; $('mt').querySelectorAll('.mi').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel=b; play(b.dataset.k); });
+    $('mm').querySelectorAll('.mi').forEach(b=>b.onclick=()=>{
+      if(!sel||b.classList.contains('done'))return;
+      if(b.dataset.k===sel.dataset.k){ b.classList.add('done'); sel.classList.add('done'); sel.classList.remove('sel'); sel=null; left--; $('fb').innerHTML=`<span class="ok">${cheer()}</span>`;
+        if(!left){ r++; setTimeout(()=>{ if(r<rounds.length) round(); else done(miss?`All matched! (${miss} tries to fix)`:'Perfect matching! 🌟',startMatch); },700); } }
+      else { miss++; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); $('fb').innerHTML='<span class="no">Not that one. Try again!</span>'; }
+    });
+  }
+  round();
+}
+
+/* Fill in the blank (purposes) */
+function startBlank(){
+  const qs=shuffle(PURPOSES); let i=0, right=0;
+  function q(){
+    const o=qs[i]; const shown=esc(o.t).replace(new RegExp('\\b'+o.blank+'\\b'),'<span class="gap" id="gap">&nbsp;</span>');
+    const words=shuffle(PURPOSES.map(p=>p.blank)); let first=true;
+    $('gameArea').innerHTML=back()+`<div class="progress">${i+1} of ${qs.length}</div><div class="bar"><div style="width:${i/qs.length*100}%"></div></div>
+      <div class="emoji">${o.e}</div><div class="blankline">${shown}</div><div class="ex">${esc(o.m)}</div>
+      <div class="bank" id="bank">${words.map(w=>`<button class="chip">${esc(w)}</button>`).join('')}</div><div class="feedback" id="fb"></div>
+      <div class="row hidden" id="nx"><button class="btn" id="nb">${i===qs.length-1?'Finish':'Next ▶'}</button></div>`;
+    wireBack();
+    $('bank').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+      if(!$('nx').classList.contains('hidden'))return;
+      if(c.textContent===o.blank){ if(first)right++; $('gap').textContent=o.blank; $('fb').innerHTML=`<span class="ok">${cheer()}</span>`; $('nx').classList.remove('hidden'); play(o.t); }
+      else { first=false; c.style.visibility='hidden'; $('fb').innerHTML='<span class="no">Try another word!</span>'; }
+    });
+    $('nb').onclick=()=>{ i++; if(i<qs.length) q(); else done(`⭐ ${right} of ${qs.length} on the first try`,startBlank); };
+  }
+  q();
+}
+
+/* Which purpose? (scenarios) */
+function mcQuestion(container,{prompt,emoji,answer,options,onDone,label,sound}){
+  let first=true;
+  container.innerHTML=(label||'')+`<div class="emoji">${emoji||'❓'}</div><div class="meaning">${prompt}</div>
+    <div class="choices">${options.map(o=>`<button class="choice">${esc(o)}</button>`).join('')}</div><div class="feedback" id="fb"></div>`;
+  container.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    if(container.dataset.locked==='1')return;
+    if(b.textContent===answer){ container.dataset.locked='1'; b.classList.add('right'); $('fb').innerHTML=`<span class="ok">${cheer()}</span>`; if(sound) play(sound); setTimeout(()=>{container.dataset.locked='0'; onDone(first);},900); }
+    else { first=false; b.classList.add('wrong'); $('fb').innerHTML='<span class="no">Not quite. Try again!</span>'; }
+  });
+}
+function startScenario(){
+  const qs=shuffle(PURPOSES); let i=0,right=0;
+  function q(){
+    const o=qs[i];
+    $('gameArea').innerHTML=back()+`<div id="qa"></div>`; wireBack();
+    mcQuestion($('qa'),{label:`<div class="progress">${i+1} of ${qs.length}</div><div class="bar"><div style="width:${i/qs.length*100}%"></div></div>`,
+      emoji:'🕵️',prompt:`<b>${esc(o.scn)}</b><br>Which purpose of government is this?`,answer:o.t,options:shuffle(PURPOSES.map(p=>p.t)),sound:o.t,
+      onDone:f=>{ if(f)right++; i++; if(i<qs.length) q(); else done(`⭐ ${right} of ${qs.length} on the first try`,startScenario); }});
+  }
+  q();
+}
+
+/* Speed round */
+let speedTimer=null;
+function startSpeed(){
+  let t=60, score=0, streak=0, best=0;
+  function next(){
+    const o=ALL[Math.floor(Math.random()*ALL.length)]; const askTerm=Math.random()<.5;
+    const others=shuffle(ALL.filter(x=>x!==o)).slice(0,3);
+    const opts=shuffle([o,...others]).map(x=>askTerm?x.t:x.m);
+    const ans=askTerm?o.t:o.m;
+    const prompt=askTerm?`Which word or phrase means:<br><b>${esc(o.m)}</b>`:`What does <b>${esc(o.t)}</b> mean?`;
+    $('qa').innerHTML=`<div class="choices">${opts.map(x=>`<button class="choice">${esc(x)}</button>`).join('')}</div>`;
+    $('sp').innerHTML=prompt;
+    $('qa').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+      if(b.textContent===ans){ score++; streak++; best=Math.max(best,streak); b.classList.add('right'); }
+      else { streak=0; b.classList.add('wrong'); $('qa').querySelectorAll('.choice').forEach(x=>{ if(x.textContent===ans) x.classList.add('right'); }); }
+      $('sc').textContent=`✅ ${score}   🔥 ${streak}`; setTimeout(next, b.textContent===ans?250:900);
+    });
+  }
+  $('gameArea').innerHTML=back()+`<div class="timer" id="tm">60</div><div class="progress" id="sc">✅ 0   🔥 0</div><div class="meaning" id="sp"></div><div id="qa"></div>`;
+  wireBack(); next();
+  clearInterval(speedTimer);
+  speedTimer=setInterval(()=>{ t--; if($('tm')) $('tm').textContent=t; if(t<=0){ clearInterval(speedTimer); done(`⚡ ${score} correct! Best streak: ${best}`,startSpeed);} },1000);
+}
+
+/* QUIZ */
+function makeQuiz(){
+  const qs=[];
+  ALL.forEach(o=>{ const others=shuffle(ALL.filter(x=>x!==o&&!!x.blank===!!o.blank)).slice(0,3);
+    qs.push({prompt:`What does <b>${esc(o.t)}</b> mean?`,emoji:o.e,answer:o.m,options:shuffle([o,...others].map(x=>x.m)),key:o.t}); });
+  shuffle(PURPOSES).slice(0,3).forEach(o=>qs.push({prompt:`<b>${esc(o.scn)}</b><br>Which purpose is this?`,emoji:'🕵️',answer:o.t,options:shuffle(PURPOSES.map(p=>p.t)).slice(0,4).concat([]),key:o.t}));
+  qs.forEach(q=>{ if(!q.options.includes(q.answer)) q.options[Math.floor(Math.random()*q.options.length)]=q.answer; });
+  return shuffle(qs);
+}
+function quizIntro(){
+  $('quizCard').innerHTML=`<div class="emoji">📝</div><div class="score">Practice Quiz</div><div class="meaning">${ALL.length+3} questions about the study guide.<br>Pick the best answer.</div><div class="row"><button class="btn go" id="qs">Start ▶</button></div>`;
+  $('qs').onclick=()=>runQuiz(makeQuiz(),false);
+}
+function runQuiz(qs,retry){
+  let i=0; const res=[];
+  function q(){
+    const o=qs[i]; let firstPick=null;
+    $('quizCard').innerHTML=`<div class="progress">${retry?'Retry round · ':''}Question ${i+1} of ${qs.length}</div><div class="bar"><div style="width:${i/qs.length*100}%"></div></div>
+      <div class="emoji">${o.emoji}</div><div class="meaning">${o.prompt}</div><div class="choices">${o.options.map(x=>`<button class="choice">${esc(x)}</button>`).join('')}</div>`;
+    $('quizCard').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+      if(firstPick!==null)return; firstPick=b.textContent; const ok=firstPick===o.answer;
+      b.classList.add(ok?'right':'wrong'); if(!ok) $('quizCard').querySelectorAll('.choice').forEach(x=>{ if(x.textContent===o.answer) x.classList.add('right'); });
+      res.push({o,ok,pick:firstPick}); setTimeout(()=>{ i++; if(i<qs.length) q(); else results(); }, ok?600:1600);
+    });
+  }
+  function results(){
+    const right=res.filter(r=>r.ok).length, pct=right/res.length;
+    const stars=pct===1?'⭐⭐⭐':pct>=.8?'⭐⭐':pct>=.5?'⭐':'💪';
+    const missed=res.filter(r=>!r.ok).map(r=>r.o);
+    $('quizCard').innerHTML=`<div class="stars">${stars}</div><div class="score">${right} of ${res.length} right</div>
+      <ul class="results">${res.filter(r=>!r.ok).map(r=>`<li>❌ ${r.o.prompt.replace(/<br>/g,' ')}<br>✅ <b>${esc(r.o.answer)}</b></li>`).join('')}</ul>
+      <div class="row" style="margin-top:12px">${missed.length?`<button class="btn go" id="rm">Retry the ${missed.length} missed</button>`:''}<button class="btn alt" id="ra">New quiz</button></div>`;
+    if(pct===1) play('_perfect');
+    if(missed.length) $('rm').onclick=()=>runQuiz(shuffle(missed),true);
+    $('ra').onclick=()=>runQuiz(makeQuiz(),false);
+  }
+  q();
+}
+renderLearn();
+</script>
+</body>
+</html>
