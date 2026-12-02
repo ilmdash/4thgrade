@@ -23,7 +23,9 @@
   .ar.small{font-size:1.6rem;line-height:2}
   .words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:rtl;margin:6px 0}
   .w{border:2px solid var(--line);background:#fbfffd;border-radius:14px;padding:2px 10px;cursor:pointer;font-family:"Amiri Quran",serif;font-size:2rem;line-height:2;color:#123;touch-action:manipulation}
-  .w.vocab{border-color:#f0d58c;background:#fffaf0}
+  .w.vocab{border-color:#f0d58c;background:#fffaf0;position:relative}
+  .w.vocab::after{content:"⭐";position:absolute;top:-9px;right:-7px;font-size:.85rem;line-height:1;font-family:system-ui,sans-serif}
+  .w.vocab.hide::after{content:none}
   .w.on{border-color:var(--gold);background:#fff7e3}
   .w.hide{color:transparent;background:#eef5f1;border-style:dashed;text-shadow:none}
   .wmean{min-height:1.6em;font-size:1.15rem;color:var(--green-d);font-weight:700}
