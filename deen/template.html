@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surah __NAME__ – __GRADE__ Grade Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f1faf5;--ink:#1f2b26;--muted:#5f6f68;--green:#1f8f5f;--green-d:#166b47;--gold:#e0a82e;--blue:#3a6fd8;--red:#e0524a;--line:#d9ece2}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika","Trebuchet MS",system-ui,sans-serif}
+  body{padding:14px 12px 40px}
+  .wrap{max-width:720px;margin:0 auto}
+  header{text-align:center}
+  h1{font-size:1.8rem;margin:4px 0 0}
+  .arname{font-family:"Amiri Quran",serif;font-size:2rem;color:var(--green-d);line-height:1.6}
+  .sub{color:var(--muted)}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:12px 0 16px;flex-wrap:wrap}
+  .tab{border:none;border-radius:999px;padding:11px 20px;font:inherit;font-size:1.15rem;font-weight:700;background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--line);cursor:pointer}
+  .tab.on{background:var(--green);color:#fff;box-shadow:0 3px 0 var(--green-d)}
+  .card{background:#fff;border-radius:22px;padding:20px 14px;box-shadow:0 4px 0 var(--line);text-align:center}
+  .ar{font-family:"Amiri Quran","Scheherazade New","Traditional Arabic",serif;direction:rtl;font-size:2.1rem;line-height:2.3;color:#123}
+  .ar.small{font-size:1.6rem;line-height:2}
+  .words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:rtl;margin:6px 0}
+  .w{border:2px solid var(--line);background:#fbfffd;border-radius:14px;padding:2px 10px;cursor:pointer;font-family:"Amiri Quran",serif;font-size:2rem;line-height:2;color:#123;touch-action:manipulation}
+  .w.vocab{border-color:#f0d58c;background:#fffaf0}
+  .w.on{border-color:var(--gold);background:#fff7e3}
+  .w.hide{color:transparent;background:#eef5f1;border-style:dashed;text-shadow:none}
+  .wmean{min-height:1.6em;font-size:1.15rem;color:var(--green-d);font-weight:700}
+  .tr{color:var(--muted);font-style:italic;font-size:1.05rem;margin:4px 0}
+  .kid{font-size:1.25rem;margin:10px 0 4px}
+  .en{color:var(--muted);font-size:.98rem;margin:2px 0 10px}
+  .num{display:inline-block;background:#e3f4ea;color:var(--green-d);border-radius:999px;padding:3px 12px;font-size:.95rem}
+  .btn{border:none;border-radius:16px;padding:12px 20px;font:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d);margin:6px 4px;touch-action:manipulation}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--green-d)}
+  .btn.alt{background:#fff;color:var(--green-d);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+  .btn.blue{background:var(--blue);box-shadow:0 4px 0 #2a55ad}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px}
+  .toggle{font-size:.95rem;color:var(--muted)}
+  .progress{color:var(--muted);font-size:1rem;margin-bottom:6px}
+  .bar{height:12px;background:#e2efe8;border-radius:999px;overflow:hidden;margin:4px auto 14px;max-width:420px}
+  .bar>div{height:100%;background:var(--gold);transition:width .3s}
+  .dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+  .dot{width:12px;height:12px;border-radius:50%;background:#cfe3d8;border:none;padding:0;cursor:pointer}
+  .dot.on{background:var(--green)}
+  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .game{border:none;border-radius:20px;padding:18px 14px;background:#fff;box-shadow:0 4px 0 var(--line);cursor:pointer;font:inherit;text-align:center;color:var(--ink)}
+  .game .gi{font-size:2.4rem}.game .gt{font-size:1.25rem;font-weight:700;margin-top:4px}.game .gd{color:var(--muted);font-size:.98rem;margin-top:4px}
+  .choices{display:grid;gap:10px;margin:12px auto 6px;max-width:560px}
+  .choice{border:2px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font:inherit;cursor:pointer;color:var(--ink);touch-action:manipulation}
+  .choice .ar{font-size:1.7rem;line-height:2}
+  .choice.txt{font-size:1.15rem;padding:12px}
+  .choice.right{border-color:var(--green);background:#e5f6ec}
+  .choice.wrong{border-color:var(--red);background:#fdeceb}
+  .feedback{font-size:1.3rem;min-height:1.8em;margin:8px 0}
+  .ok{color:var(--green)} .no{color:var(--red)}
+  .match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .mcol{display:grid;gap:10px;align-content:start}
+  .mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px;font:inherit;font-size:1.1rem;cursor:pointer;color:var(--ink);min-height:62px;touch-action:manipulation}
+  .mi.arw{font-family:"Amiri Quran",serif;font-size:1.7rem;line-height:1.8;direction:rtl}
+  .mi.sel{border-color:var(--gold);background:#fff7e3}
+  .mi.done{border-color:var(--green);background:#e5f6ec;opacity:.6;cursor:default}
+  .mi.bad{animation:shake .4s;border-color:var(--red)}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .gap{display:inline-block;min-width:90px;border-bottom:3px solid var(--gold);color:var(--gold)}
+  .stars{font-size:2.6rem;margin:6px 0}
+  .score{font-size:1.8rem;font-weight:700}
+  .hidden{display:none!important}
+  .note{color:var(--muted);font-size:.9rem;text-align:center;margin-top:18px;line-height:1.5}
+  .note a{color:var(--green-d)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="arname">سُورَةُ __AR__</div>
+    <h1>Surah __NAME__ <span style="font-weight:400;color:var(--muted)">(__MEANING__)</span></h1>
+    <div class="sub">__GRADE__ Grade Islamic Studies · __FACTS__</div>
+  </header>
+  <nav class="tabs">
+    <button class="tab on" data-view="learn">📖 Learn</button>
+    <button class="tab" data-view="practice">🎮 Practice</button>
+    <button class="tab" data-view="quiz">📝 Quiz</button>
+  </nav>
+  <section id="learn">
+    <div class="card" id="learnCard"></div>
+    <div class="dots" id="dots"></div>
+    <div class="row" style="margin-top:12px"><button class="btn blue" id="playAll">▶️ Listen to the whole surah</button></div>
+  </section>
+  <section id="practice" class="hidden">
+    <div id="menu" class="games">
+      <button class="game" data-game="memorize"><div class="gi">🧠</div><div class="gt">Memorize</div><div class="gd">Words disappear one by one. Can you still say the ayah?</div></button>
+      <button class="game" data-game="listen"><div class="gi">👂</div><div class="gt">Listen & Pick</div><div class="gd">Hear an ayah and find it.</div></button>
+      <button class="game" data-game="next"><div class="gi">➡️</div><div class="gt">What Comes Next?</div><div class="gd">Pick the ayah that comes after.</div></button>
+      <button class="game" data-game="missing"><div class="gi">🧩</div><div class="gt">Missing Word</div><div class="gd">Find the word that fills the gap.</div></button>
+      <button class="game" data-game="match"><div class="gi">🔗</div><div class="gt">Word Match</div><div class="gd">Match the vocabulary words to their meanings.</div></button>
+    </div>
+    <div id="gameArea" class="card hidden"></div>
+  </section>
+  <section id="quiz" class="hidden"><div class="card" id="quizCard"></div></section>
+  <div class="note">Recitation by Mishary Alafasy. Arabic text, word meanings and translation from Quran.com (Saheeh International).<br>
+    The simple meanings were written for kids by a parent volunteer. Please check with the teacher if anything looks wrong.</div>
+</div>
+<script>
+const S = __DATA__;
+const V = S.verses;
+const MATCH = __MATCH__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clean = s => String(s).replace(/\([^)]*\)|\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = (arr,n,not) => shuffle(arr.filter(x=>!not||!not.includes(x))).slice(0,n);
+const cheers=['🎉 MashaAllah!','🌟 Great job!','🙌 You got it!','💯 Correct!','✨ Excellent!'];
+const cheer=()=>cheers[Math.floor(Math.random()*cheers.length)];
+
+/* audio */
+const player=new Audio(); let queue=[];
+player.addEventListener('ended',()=>setTimeout(nextInQueue,250));
+function nextInQueue(){ if(!queue.length) return; player.src=queue.shift(); const p=player.play(); if(p&&p.catch)p.catch(()=>{}); }
+function play(src){ queue=[src]; try{player.pause();}catch(e){} nextInQueue(); }
+function playList(srcs){ queue=srcs.slice(); try{player.pause();}catch(e){} nextInQueue(); }
+function stop(){ queue=[]; try{player.pause();}catch(e){} }
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  ['learn','practice','quiz'].forEach(v=>$(v).classList.toggle('hidden',v!==b.dataset.view));
+  stop(); if(b.dataset.view==='practice') showMenu(); if(b.dataset.view==='quiz') quizIntro();
+});
+$('playAll').onclick=()=>playList(V.map(v=>v.au));
+
+/* LEARN */
+let li=0, showTr=false;
+function wordsHTML(v, hideFrom){ return `<div class="words">${v.words.map((w,i)=>`<button class="w ${w.vocab?'vocab':''} ${hideFrom!==undefined&&i>=hideFrom?'hide':''}" data-i="${i}">${esc(w.ar)}</button>`).join('')}</div>`; }
+function wireWords(root,v,showMeaning){ root.querySelectorAll('.w').forEach(b=>b.onclick=()=>{ const w=v.words[+b.dataset.i]; root.querySelectorAll('.w').forEach(x=>x.classList.remove('on')); b.classList.add('on'); play(w.au); if(showMeaning){ const m=root.querySelector('.wmean'); if(m) m.textContent=`${w.vocab?'⭐ ':''}${w.vocab?w.en:clean(w.en)}  ·  ${w.tr}`; } }); }
+function renderLearn(){
+  const v=V[li];
+  $('learnCard').innerHTML=`<span class="num">Ayah ${v.n} of ${V.length}</span>
+    ${wordsHTML(v)}
+    <div class="wmean">Tap a word to hear it and see its meaning</div>
+    ${showTr?`<div class="tr">${esc(v.tr)}</div>`:''}
+    <div class="row"><button class="btn" id="hearV">🔊 Listen</button><button class="btn alt" id="rep">🔁 Repeat 3×</button></div>
+    <div class="kid"><b>Meaning:</b> ${esc(v.kid)}</div>
+    <div class="en">“${esc(v.en)}”</div>
+    <label class="toggle"><input type="checkbox" id="trt" ${showTr?'checked':''}> Show English letters (transliteration)</label>
+    <div class="row" style="margin-top:8px"><button class="btn alt" id="prev" ${li===0?'disabled':''}>◀ Back</button><button class="btn" id="next">${li===V.length-1?'Start over ↺':'Next ▶'}</button></div>`;
+  wireWords($('learnCard'),v,true);
+  $('hearV').onclick=()=>play(v.au);
+  $('rep').onclick=()=>playList([v.au,v.au,v.au]);
+  $('trt').onchange=e=>{showTr=e.target.checked;renderLearn();};
+  $('prev').onclick=()=>{if(li>0){li--;renderLearn();}};
+  $('next').onclick=()=>{li=(li+1)%V.length;renderLearn();};
+  $('dots').innerHTML=V.map((_,i)=>`<button class="dot ${i===li?'on':''}" data-i="${i}" aria-label="Ayah ${i+1}"></button>`).join('');
+  $('dots').querySelectorAll('.dot').forEach(d=>d.onclick=()=>{li=+d.dataset.i;renderLearn();});
+}
+
+/* PRACTICE */
+function showMenu(){ $('menu').classList.remove('hidden'); $('gameArea').classList.add('hidden'); stop(); }
+const back=()=>`<div class="row" style="justify-content:flex-start"><button class="btn alt" id="bk" style="font-size:.95rem;padding:7px 12px">◀ Games</button></div>`;
+const wireBack=()=>{$('bk').onclick=showMenu;};
+function done(msg,again){ $('gameArea').innerHTML=back()+`<div style="font-size:3rem">🏆</div><div class="score">${msg}</div><div class="row"><button class="btn" id="again">Play again</button></div>`; wireBack(); $('again').onclick=again; }
+document.querySelectorAll('.game').forEach(b=>b.onclick=()=>{ $('menu').classList.add('hidden'); $('gameArea').classList.remove('hidden'); ({memorize:startMemorize,listen:startListen,next:startNext,missing:startMissing,match:startMatch})[b.dataset.game](); });
+
+/* Memorize: hide words from the end, one step at a time */
+function startMemorize(){
+  let vi=0, hidden=0;
+  function draw(){
+    const v=V[vi]; const n=v.words.length;
+    $('gameArea').innerHTML=back()+`<span class="num">Ayah ${v.n}</span>${wordsHTML(v,n-hidden)}<div class="wmean"></div>
+      <div class="kid" style="font-size:1.05rem">${hidden===0?'Listen and read along.':hidden===n?'All hidden! Say the whole ayah, then tap 🔊 to check.':'Say the hidden words out loud, then tap 🔊 to check.'}</div>
+      <div class="row"><button class="btn" id="hv">🔊 Listen</button><button class="btn blue" id="more" ${hidden===n?'disabled':''}>🙈 Hide a word</button><button class="btn alt" id="show">👀 Show all</button></div>
+      <div class="row"><button class="btn alt" id="pv" ${vi===0?'disabled':''}>◀ Ayah</button><button class="btn alt" id="nv" ${vi===V.length-1?'disabled':''}>Ayah ▶</button></div>`;
+    wireBack(); wireWords($('gameArea'),v,false);
+    $('hv').onclick=()=>play(v.au);
+    $('more').onclick=()=>{hidden=Math.min(n,hidden+1);draw();};
+    $('show').onclick=()=>{hidden=0;draw();};
+    $('pv').onclick=()=>{vi--;hidden=0;draw();};
+    $('nv').onclick=()=>{vi++;hidden=0;draw();};
+  }
+  draw();
+}
+
+/* generic multiple choice */
+function mc(root,{top,options,isRight,render,onDone,sound}){
+  let first=true, locked=false;
+  root.innerHTML=top+`<div class="choices">${options.map((o,i)=>`<button class="choice ${render.txt?'txt':''}" data-i="${i}">${render(o)}</button>`).join('')}</div><div class="feedback" id="fb"></div>`;
+  root.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    if(locked) return; const o=options[+b.dataset.i];
+    if(isRight(o)){ locked=true; b.classList.add('right'); $('fb').innerHTML=`<span class="ok">${cheer()}</span>`; if(sound) play(sound); setTimeout(()=>onDone(first), sound?1600:900); }
+    else { first=false; b.classList.add('wrong'); $('fb').innerHTML='<span class="no">Try again!</span>'; }
+  });
+}
+const verseOpt = v => `<div class="ar">${esc(v.ar)}</div>`;
+function runRounds(makeQ,count,again){
+  let i=0,right=0;
+  function q(){ const Q=makeQ(i); $('gameArea').innerHTML=back()+`<div id="qa"></div>`; wireBack();
+    const top=`<div class="progress">${i+1} of ${count}</div><div class="bar"><div style="width:${i/count*100}%"></div></div>`+Q.top;
+    mc($('qa'),Object.assign({},Q,{top,onDone:f=>{ if(f)right++; i++; if(i<count) q(); else done(`⭐ ${right} of ${count} on the first try`,again); }}));
+    if(Q.autoplay) play(Q.autoplay); }
+  q();
+}
+function startListen(){
+  const order=shuffle(V);
+  runRounds(i=>{ const v=order[i]; return {top:`<div style="font-size:2.4rem">👂</div><div class="kid">Listen, then tap the ayah you heard.</div><div class="row"><button class="btn" onclick="play(V[${v.n-1}].au)">🔊 Play again</button></div>`,
+    options:shuffle([v,...pick(V,2,[v])]), isRight:o=>o===v, render:verseOpt, autoplay:v.au}; }, Math.min(V.length,10), startListen);
+}
+function startNext(){
+  const order=shuffle(V.slice(0,-1));
+  runRounds(i=>{ const v=order[i], nx=V[v.n]; return {top:`<div class="kid">What comes <b>after</b> this ayah?</div><div class="ar small" style="background:#f4fbf7;border-radius:14px;padding:4px 8px">${esc(v.ar)}</div><div class="row"><button class="btn alt" onclick="play(V[${v.n-1}].au)">🔊 Listen</button></div>`,
+    options:shuffle([nx,...pick(V,2,[nx,v])]), isRight:o=>o===nx, render:verseOpt, sound:nx.au}; }, Math.min(order.length,10), startNext);
+}
+function startMissing(){
+  const order=shuffle(V);
+  runRounds(i=>{ const v=order[i]; const wi=Math.floor(Math.random()*v.words.length); const w=v.words[wi];
+    const others=pick(V.flatMap(x=>x.words).filter(x=>x.ar!==w.ar),2);
+    const shown=v.words.map((x,j)=>j===wi?'<span class="gap">؟</span>':esc(x.ar)).join(' ');
+    return {top:`<div class="kid">Which word is missing?</div><div class="ar">${shown}</div><div class="row"><button class="btn alt" onclick="play(V[${v.n-1}].au)">🔊 Hear the ayah</button></div>`,
+      options:shuffle([w,...others]), isRight:o=>o===w, render:o=>`<div class="ar">${esc(o.ar)}</div>`, sound:w.au}; }, Math.min(order.length,10), startMissing);
+}
+function startMatch(){
+  const pool=shuffle(MATCH.map(([vi,wi])=>V[vi].words[wi])); const nr=Math.ceil(pool.length/(pool.length>16?5:4)); const rounds=Array.from({length:nr},(_,k)=>pool.filter((_,i)=>i%nr===k));
+  let r=0;
+  function round(){
+    const set=rounds[r]; let sel=null,left=set.length;
+    $('gameArea').innerHTML=back()+`<div class="progress">Round ${r+1} of ${rounds.length}</div><div class="match"><div class="mcol" id="ma"></div><div class="mcol" id="me"></div></div><div class="feedback" id="fb"></div>`;
+    wireBack();
+    $('ma').innerHTML=shuffle(set).map(w=>`<button class="mi arw" data-k="${esc(w.ar)}">${esc(w.ar)}</button>`).join('');
+    $('me').innerHTML=shuffle(set).map(w=>`<button class="mi" data-k="${esc(w.ar)}">${esc(w.vocab?w.en:clean(w.en))}</button>`).join('');
+    $('ma').querySelectorAll('.mi').forEach(b=>b.onclick=()=>{ if(b.classList.contains('done'))return; $('ma').querySelectorAll('.mi').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel=b; const w=set.find(x=>x.ar===b.dataset.k); play(w.au); });
+    $('me').querySelectorAll('.mi').forEach(b=>b.onclick=()=>{
+      if(!sel||b.classList.contains('done'))return;
+      if(b.dataset.k===sel.dataset.k){ b.classList.add('done'); sel.classList.add('done'); sel.classList.remove('sel'); sel=null; left--; $('fb').innerHTML=`<span class="ok">${cheer()}</span>`;
+        if(!left){ r++; setTimeout(()=>{ if(r<rounds.length) round(); else done('All words matched! 🌟',startMatch); },700); } }
+      else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); $('fb').innerHTML='<span class="no">Not that one. Try again!</span>'; }
+    });
+  }
+  round();
+}
+
+/* QUIZ */
+function makeQuiz(){
+  const qs=[];
+  pick(V,3).forEach(v=>qs.push({kind:'listen',v,top:`<div style="font-size:2.2rem">👂</div><div class="kid">Which ayah did you hear?</div><div class="row"><button class="btn" onclick="play(V[${v.n-1}].au)">🔊 Play again</button></div>`,options:shuffle([v,...pick(V,2,[v])]),answer:v,render:verseOpt,autoplay:v.au}));
+  pick(V.slice(0,-1),3).forEach(v=>{ const nx=V[v.n]; qs.push({kind:'next',top:`<div class="kid">What comes after this ayah?</div><div class="ar small">${esc(v.ar)}</div>`,options:shuffle([nx,...pick(V,2,[nx,v])]),answer:nx,render:verseOpt}); });
+  pick(MATCH,4).forEach(([vi,wi])=>{ const w=V[vi].words[wi]; const others=pick(MATCH.map(([a,b])=>V[a].words[b]),2,[w]);
+    qs.push({kind:'word',top:`<div class="kid">What does this word mean?</div><div class="ar">${esc(w.ar)}</div><div class="row"><button class="btn alt" onclick="play(V[${vi}].words[${wi}].au)">🔊 Hear it</button></div>`,options:shuffle([w,...others]),answer:w,render:o=>esc(o.vocab?o.en:clean(o.en)),txt:true}); });
+  return shuffle(qs);
+}
+function quizIntro(){
+  $('quizCard').innerHTML=`<div style="font-size:3rem">📝</div><div class="score">Practice Quiz</div><div class="kid">10 questions: listening, ayah order and word meanings.</div><div class="row"><button class="btn" id="qs">Start ▶</button></div>`;
+  $('qs').onclick=()=>runQuiz(makeQuiz(),false);
+}
+function runQuiz(qs,retry){
+  let i=0; const res=[];
+  function q(){
+    const o=qs[i]; let answered=false;
+    $('quizCard').innerHTML=`<div class="progress">${retry?'Retry round · ':''}Question ${i+1} of ${qs.length}</div><div class="bar"><div style="width:${i/qs.length*100}%"></div></div>${o.top}
+      <div class="choices">${o.options.map((x,k)=>`<button class="choice ${o.txt?'txt':''}" data-k="${k}">${o.render(x)}</button>`).join('')}</div>`;
+    if(o.autoplay) play(o.autoplay);
+    $('quizCard').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+      if(answered)return; answered=true; const ok=o.options[+b.dataset.k]===o.answer;
+      b.classList.add(ok?'right':'wrong'); if(!ok) $('quizCard').querySelectorAll('.choice').forEach(x=>{ if(o.options[+x.dataset.k]===o.answer) x.classList.add('right'); });
+      res.push({o,ok}); setTimeout(()=>{ i++; if(i<qs.length) q(); else results(); }, ok?700:1800);
+    });
+  }
+  function results(){
+    const right=res.filter(r=>r.ok).length, pct=right/res.length;
+    const stars=pct===1?'⭐⭐⭐':pct>=.8?'⭐⭐':pct>=.5?'⭐':'💪';
+    const missed=res.filter(r=>!r.ok).map(r=>r.o);
+    $('quizCard').innerHTML=`<div class="stars">${stars}</div><div class="score">${right} of ${res.length} right</div>
+      <div class="kid">${pct===1?'MashaAllah, perfect!':pct>=.8?'Great work! Just a little more practice.':'Good try! Practice the Learn cards and try again.'}</div>
+      <div class="row" style="margin-top:12px">${missed.length?`<button class="btn" id="rm">Retry the ${missed.length} missed</button>`:''}<button class="btn alt" id="ra">New quiz</button></div>`;
+    if(missed.length) $('rm').onclick=()=>runQuiz(shuffle(missed),true);
+    $('ra').onclick=()=>runQuiz(makeQuiz(),false);
+  }
+  q();
+}
+renderLearn();
+</script>
+</body>
+</html>
