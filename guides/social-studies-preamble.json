@@ -1,0 +1,24 @@
+{
+ "title":"The Preamble to the Constitution",
+ "subject":"Social Studies",
+ "date":"Quiz Thurs 12/3",
+ "intro":{"heading":"The Preamble","text":"We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America."},
+ "groups":[
+  {"name":"Vocabulary","items":[
+   {"t":"Union","m":"The joining of states together to form one country.","e":"🤝","ex":"All 50 states together make up our Union."},
+   {"t":"Justice","m":"Fairness and treating everyone equally under the law.","e":"⚖️","ex":"A fair trial is one way we get justice."},
+   {"t":"Tranquility","m":"Peace and freedom from trouble or fighting.","e":"🕊️","ex":"The quiet park was full of tranquility."},
+   {"t":"Welfare","m":"The health, happiness, and well-being of people.","e":"💚","ex":"Doctors care about the welfare of their patients."},
+   {"t":"Liberty","m":"Freedom to make choices and live your life.","e":"🗽","ex":"The Statue of Liberty is a symbol of freedom."},
+   {"t":"Posterity","m":"Future generations, or people who will live in the future.","e":"👶","ex":"We plant trees for our posterity to enjoy."}
+  ]},
+  {"name":"Six Purposes of Government","items":[
+   {"t":"To form a more perfect Union","m":"To create a stronger and better united country.","e":"🧩","blank":"Union","scn":"The states agree to work together as one strong country."},
+   {"t":"To establish Justice","m":"To make fair laws and treat people fairly.","e":"🏛️","blank":"Justice","scn":"Courts make sure everyone gets a fair trial."},
+   {"t":"To insure domestic Tranquility","m":"To keep peace and order within the country.","e":"🏡","blank":"Tranquility","scn":"Police help keep neighborhoods calm and peaceful."},
+   {"t":"To provide for the common defense","m":"To protect the country and its people from danger.","e":"🛡️","blank":"defense","scn":"The army and navy protect the country from attacks."},
+   {"t":"To promote the general Welfare","m":"To help improve the health, safety, and happiness of everyone.","e":"🏥","blank":"Welfare","scn":"The government helps build hospitals and keep water clean."},
+   {"t":"To secure the Blessings of Liberty to ourselves and our Posterity","m":"To protect freedom for ourselves and future generations.","e":"🔔","blank":"Liberty","scn":"Our freedoms are protected for kids who will grow up in the future."}
+  ]}
+ ]
+}
