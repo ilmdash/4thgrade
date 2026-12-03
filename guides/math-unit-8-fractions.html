@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math: Unit 8 Fractions – 4th Grade Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f2f7ff;--ink:#22263a;--muted:#646a80;--blue:#3a6fd8;--blue-d:#2a55ad;--green:#2fa36b;--green-d:#23804f;--red:#e0524a;--yellow:#ffc93c;--purple:#7b5ad6;--orange:#ffb020;--line:#dde6f5}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika","Trebuchet MS",system-ui,sans-serif}
+  body{padding:14px 12px 40px}
+  .wrap{max-width:720px;margin:0 auto}
+  header{text-align:center}
+  h1{font-size:1.7rem;margin:4px 0 2px}
+  .sub{color:var(--muted)}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:14px 0 16px;flex-wrap:wrap}
+  .tab{border:none;border-radius:999px;padding:11px 20px;font:inherit;font-size:1.12rem;font-weight:700;background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--line);cursor:pointer}
+  .tab.on{background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--blue-d)}
+  .card{background:#fff;border-radius:22px;padding:20px 16px;box-shadow:0 4px 0 var(--line);text-align:center}
+  .btn{border:none;border-radius:16px;padding:12px 20px;font:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-d);margin:6px 4px;touch-action:manipulation}
+  .btn:active{transform:translateY(2px)}
+  .btn.alt{background:#fff;color:var(--blue);box-shadow:0 4px 0 var(--line);border:2px solid #d5e1f7}
+  .btn.go{background:var(--green);box-shadow:0 4px 0 var(--green-d)}
+  .btn[disabled]{opacity:.45}
+  .row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px}
+  .f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 4px;font-weight:700}
+  .f>span:first-child{border-bottom:3px solid currentColor;padding:0 4px}
+  .big{font-size:2.6rem}
+  .mid{font-size:1.6rem}
+  .prompt{font-size:1.25rem;margin:8px 0}
+  .feedback{font-size:1.25rem;min-height:1.8em;margin:8px 0}
+  .ok{color:var(--green)} .no{color:var(--red)}
+  .why{color:var(--muted);font-size:1.05rem;margin:4px 0 8px}
+  .choices{display:grid;gap:10px;margin:12px auto 6px;max-width:480px}
+  .choice{border:2px solid #d5e1f7;background:#fff;border-radius:14px;padding:12px;font:inherit;font-size:1.2rem;cursor:pointer;color:var(--ink);touch-action:manipulation}
+  .choice.right{border-color:var(--green);background:#e7f7ee}
+  .choice.wrong{border-color:var(--red);background:#fdeceb}
+  .sym{display:flex;gap:10px;justify-content:center;margin:12px 0}
+  .sym button{width:78px;height:70px;border-radius:16px;border:2px solid #d5e1f7;background:#fff;font:inherit;font-size:2.2rem;font-weight:700;cursor:pointer;color:var(--ink)}
+  .sym button.right{border-color:var(--green);background:#e7f7ee}
+  .sym button.wrong{border-color:var(--red);background:#fdeceb}
+  .pad{display:grid;grid-template-columns:repeat(5,60px);gap:8px;justify-content:center;margin:10px 0}
+  .pad button{height:54px;border-radius:12px;border:2px solid #d5e1f7;background:#fff;font:inherit;font-size:1.4rem;font-weight:700;cursor:pointer;color:var(--ink)}
+  .slot{display:inline-block;min-width:56px;border-bottom:3px solid var(--purple);color:var(--purple)}
+  .bars{margin:8px auto;display:grid;gap:6px;justify-content:center}
+  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .game{border:none;border-radius:20px;padding:18px 14px;background:#fff;box-shadow:0 4px 0 var(--line);cursor:pointer;font:inherit;text-align:center;color:var(--ink)}
+  .game .gi{font-size:2.4rem}.game .gt{font-size:1.25rem;font-weight:700;margin-top:4px}.game .gd{color:var(--muted);font-size:.98rem;margin-top:4px}
+  .progress{color:var(--muted);font-size:1rem;margin-bottom:6px}
+  .bar{height:12px;background:#e3eaf7;border-radius:999px;overflow:hidden;margin:4px auto 14px;max-width:420px}
+  .bar>div{height:100%;background:var(--yellow);transition:width .3s}
+  .trick{text-align:left;border-radius:18px;padding:14px 16px;margin-bottom:12px;color:#fff}
+  .trick h3{margin:0 0 4px;font-size:1.25rem}
+  .trick p{margin:4px 0;font-size:1.08rem}
+  .t1{background:var(--green)}.t2{background:var(--orange);color:#3a2a00}.t3{background:var(--purple)}
+  .timer{font-size:2rem;font-weight:700;color:var(--purple)}
+  .stars{font-size:2.6rem}.score{font-size:1.8rem;font-weight:700}
+  .hidden{display:none!important}
+  .note{color:var(--muted);font-size:.92rem;text-align:center;margin-top:18px;line-height:1.5}
+  .note a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🍕 Math: Unit 8 Fractions</h1>
+    <div class="sub">4th Grade · equivalent fractions, comparing, and the benchmark ½</div>
+  </header>
+  <nav class="tabs">
+    <button class="tab on" data-view="learn">📖 Learn</button>
+    <button class="tab" data-view="practice">🎮 Practice</button>
+    <button class="tab" data-view="quiz">📝 Quiz</button>
+  </nav>
+  <section id="learn">
+    <div class="row" style="margin-bottom:12px"><a class="btn go" style="text-decoration:none" href="https://drive.google.com/file/d/1ex9wixFe25syQQeQOyrabLBM5jhVACfy/view" target="_blank" rel="noopener">🎬 Watch the video lesson</a><a class="btn alt" style="text-decoration:none" href="https://drive.google.com/file/d/11DQ9qAl4p8Oszh_uMByHjwTY1IlVMuWE/view" target="_blank" rel="noopener">✅ Answer key</a></div>
+    <div class="trick t1"><h3>① Equivalent fractions</h3><p>Multiply (or divide) the top <b>and</b> the bottom by the same number.</p><p id="ex1"></p></div>
+    <div class="trick t2"><h3>② Comparing</h3><p><b>Same bottom:</b> compare the tops. <b>Same top:</b> the smaller bottom has bigger pieces, so it wins.</p><p id="ex2"></p></div>
+    <div class="trick t3"><h3>③ Benchmark ½</h3><p>Double the top number. Same as the bottom → exactly ½. Bigger → more than ½. Smaller → less than ½.</p><p id="ex3"></p></div>
+    <div class="card"><div class="prompt">Try the fraction maker: pick a fraction and see equal ones.</div>
+      <div class="row"><button class="btn alt" id="nm">top −</button><span class="big" id="mk"></span><button class="btn alt" id="np">top +</button></div>
+      <div class="row"><button class="btn alt" id="dm">bottom −</button><button class="btn alt" id="dp">bottom +</button></div>
+      <div class="bars" id="mkbars"></div><div class="why" id="mkeq"></div></div>
+  </section>
+  <section id="practice" class="hidden">
+    <div id="menu" class="games">
+      <button class="game" data-game="equal"><div class="gi">🟰</div><div class="gt">Make It Equal</div><div class="gd">Fill in the missing number.</div></button>
+      <button class="game" data-game="compare"><div class="gi">⚖️</div><div class="gt">Compare It</div><div class="gd">Tap &lt;, = or &gt;.</div></button>
+      <button class="game" data-game="half"><div class="gi">🌗</div><div class="gt">Half or Not?</div><div class="gd">Less than, equal to, or more than ½?</div></button>
+      <button class="game" data-game="speed"><div class="gi">⚡</div><div class="gt">Speed Round</div><div class="gd">60 seconds, all mixed up!</div></button>
+    </div>
+    <div id="gameArea" class="card hidden"></div>
+  </section>
+  <section id="quiz" class="hidden"><div class="card" id="quizCard"></div></section>
+  <div class="note">Made from the Unit 8 study guide by a parent volunteer, not the teacher.<br><a href="../">All practice guides →</a></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const DENS=[2,3,4,5,6,8,10,12];
+const fr=(n,d,cls='')=>`<span class="f ${cls}"><span>${n}</span><span>${d}</span></span>`;
+const cheers=['🎉 Great job!','🌟 You got it!','🙌 Nice!','🚀 Awesome!','💯 Correct!'];
+const cheer=()=>pickOne(cheers);
+function barSVG(n,d,color='#3a6fd8',w=260){ const cw=w/d; let s=`<svg width="${w+6}" height="30" viewBox="-3 -3 ${w+6} 30">`;
+  for(let i=0;i<d;i++) s+=`<rect x="${i*cw}" y="0" width="${cw}" height="24" fill="${i<n?color:'#fff'}" stroke="#22263a" stroke-width="2"/>`; return s+'</svg>'; }
+function cmp(a,b){ const x=a[0]*b[1], y=b[0]*a[1]; return x<y?'<':x>y?'>':'='; }
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  ['learn','practice','quiz'].forEach(v=>$(v).classList.toggle('hidden',v!==b.dataset.view)); if(b.dataset.view==='practice') showMenu(); if(b.dataset.view==='quiz') quizIntro(); });
+
+/* LEARN */
+$('ex1').innerHTML=`${fr(3,4)} = ${fr(6,8)} &nbsp; (×2 on top and bottom) &nbsp;·&nbsp; ${fr(10,12)} = ${fr(5,6)} &nbsp; (÷2)`;
+$('ex2').innerHTML=`${fr(9,10)} &gt; ${fr(7,10)} &nbsp;·&nbsp; ${fr(3,4)} &gt; ${fr(3,5)}`;
+$('ex3').innerHTML=`${fr(3,8)}: 3+3 = 6, less than 8 → less than ½ &nbsp;·&nbsp; ${fr(4,5)}: 4+4 = 8, more than 5 → more than ½`;
+let mn=3, md=4;
+function drawMaker(){ if(mn>md) mn=md; if(mn<0) mn=0; $('mk').innerHTML=fr(mn,md);
+  const eq=[1,2,3].map(k=>[mn*k,md*k]).filter(x=>x[1]<=24);
+  $('mkbars').innerHTML=eq.map(([n,d])=>`<div class="row">${barSVG(n,d)}<span class="mid">${fr(n,d)}</span></div>`).join('');
+  $('mkeq').innerHTML='These are all equivalent: '+eq.map(([n,d])=>fr(n,d)).join(' = ')+'. Same amount, smaller pieces.'; }
+$('np').onclick=()=>{mn=Math.min(md,mn+1);drawMaker();}; $('nm').onclick=()=>{mn=Math.max(0,mn-1);drawMaker();};
+$('dp').onclick=()=>{md=Math.min(12,md+1);drawMaker();}; $('dm').onclick=()=>{md=Math.max(2,md-1);drawMaker();};
+drawMaker();
+
+/* question generators — each returns {html, kind, answer, why, check?} */
+function qEqual(){ // a/b = ?/d or a/b = c/?  (multiply or divide)
+  let b=pickOne([2,3,4,5,6]), a=R(1,b-1); const k=pickOne([2,3,4]); if(b*k>12&&k>2) return qEqual();
+  const n2=a*k, d2=b*k; const flip=Math.random()<.35; // divide direction
+  const [L,Rr]=flip?[[n2,d2],[a,b]]:[[a,b],[n2,d2]];
+  const hideTop=Math.random()<.5;
+  const missing=hideTop?Rr[0]:Rr[1];
+  const shown=hideTop?`<span class="f"><span class="slot" id="sl">?</span><span>${Rr[1]}</span></span>`:`<span class="f"><span>${Rr[0]}</span><span class="slot" id="sl">?</span></span>`;
+  const op=flip?`÷${k}`:`×${k}`;
+  return {kind:'pad', html:`<div class="prompt">Make it equal:</div><div class="big">${fr(L[0],L[1])} = ${shown}</div>`, answer:missing,
+    why:`${op} on the top and the bottom: ${fr(L[0],L[1])} = ${fr(Rr[0],Rr[1])}`, bars:[[L[0],L[1]],[Rr[0],Rr[1]]]}; }
+function qCompare(){ const t=R(0,3); let a,b;
+  if(t===0){ const d=pickOne(DENS); let x=R(1,d-1),y=R(1,d-1); a=[x,d]; b=[y,d]; }
+  else if(t===1){ let n=R(1,4),d1=pickOne(DENS.filter(d=>d>n)),d2=pickOne(DENS.filter(d=>d>n)); a=[n,d1]; b=[n,d2]; }
+  else if(t===2){ const d=pickOne([2,3,4,5,6]), n=R(1,d-1), k=pickOne([2,3]); if(d*k>12) return qCompare(); a=[n,d]; b=[n*k,d*k]; if(Math.random()<.5)[a,b]=[b,a]; }
+  else { // benchmark: one less than half, one more
+    const lo=()=>{const d=pickOne(DENS.filter(d=>d>2));const n=R(1,Math.ceil(d/2)-1);return [n,d];}, hi=()=>{const d=pickOne(DENS.filter(d=>d>2));const n=R(Math.floor(d/2)+1,d-1);return [n,d];};
+    a=lo(); b=hi(); if(Math.random()<.5)[a,b]=[b,a]; }
+  const ans=cmp(a,b);
+  let why;
+  if(a[1]===b[1]) why=`Same bottom number, so compare the tops: ${a[0]} ${ans} ${b[0]}.`;
+  else if(a[0]===b[0]) why=`Same top number. ${Math.min(a[1],b[1])}ths are bigger pieces than ${Math.max(a[1],b[1])}ths.`;
+  else if(ans==='=') { const s=a[1]<b[1]?a:b, l=a[1]<b[1]?b:a, k=l[1]/s[1]; why=`They're equivalent: ${fr(s[0],s[1])} × ${k} on top and bottom = ${fr(l[0],l[1])}.`; }
+  else why=`Use ½: double the top of each. ${fr(a[0],a[1])}: ${a[0]*2} vs ${a[1]}. ${fr(b[0],b[1])}: ${b[0]*2} vs ${b[1]}.`;
+  return {kind:'sym', html:`<div class="prompt">Which sign goes in the middle?</div><div class="big">${fr(a[0],a[1])} <span class="slot" id="sl">?</span> ${fr(b[0],b[1])}</div>`, answer:ans, why, bars:[a,b]}; }
+function qHalf(){ const d=pickOne(DENS.filter(d=>d>2)); const n=R(1,d-1); const two=n*2;
+  const ans=two===d?'equal to ½':two>d?'more than ½':'less than ½';
+  return {kind:'mc', html:`<div class="prompt">Is this fraction less than, equal to, or more than ½?</div><div class="big">${fr(n,d)}</div>`, answer:ans,
+    options:['less than ½','equal to ½','more than ½'], why:`Double the top: ${n} + ${n} = ${two}. ${two===d?'Same as':two>d?'Bigger than':'Smaller than'} ${d}, so it's ${ans}.`, bars:[[n,d]]}; }
+
+/* render one question into el; cb(firstTry) when solved */
+function ask(el,q,cb,{once=false,label=''}={}){
+  let first=true, done=false;
+  let input='';
+  let body=label+q.html;
+  if(q.kind==='pad') body+=`<div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div><div class="row"><button class="btn alt" id="clr">Clear</button><button class="btn go" id="chk">Check</button></div>`;
+  if(q.kind==='sym') body+=`<div class="sym">${['<','=','>'].map(s=>`<button data-s="${s}">${s}</button>`).join('')}</div>`;
+  if(q.kind==='mc') body+=`<div class="choices">${q.options.map(o=>`<button class="choice">${o}</button>`).join('')}</div>`;
+  body+=`<div class="feedback" id="fb"></div><div id="ex"></div>`;
+  el.innerHTML=body;
+  const reveal=ok=>{ done=true; $('fb').innerHTML=ok?`<span class="ok">${cheer()}</span>`:`<span class="no">The answer is ${q.kind==='pad'?q.answer:q.answer}.</span>`;
+    $('ex').innerHTML=`<div class="why">${q.why}</div><div class="bars">${(q.bars||[]).map(([n,d],i)=>`<div class="row">${barSVG(n,d,i?'#2fa36b':'#3a6fd8',220)}<span class="mid">${fr(n,d)}</span></div>`).join('')}</div>`;
+    setTimeout(()=>cb(first&&ok), ok?1300:2600); };
+  const wrong=()=>{ if(once){ first=false; reveal(false); return true; } first=false; $('fb').innerHTML='<span class="no">Not quite, try again!</span>'; return false; };
+  if(q.kind==='pad'){ el.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{ if(done)return; if(input.length<2){input+=b.dataset.n; $('sl').textContent=input;} });
+    $('clr').onclick=()=>{ if(done)return; input=''; $('sl').textContent='?'; };
+    $('chk').onclick=()=>{ if(done||!input)return; if(+input===q.answer){ $('sl').textContent=input; reveal(true);} else { if(!wrong()){ input=''; $('sl').textContent='?'; } } }; }
+  if(q.kind==='sym') el.querySelectorAll('.sym button').forEach(b=>b.onclick=()=>{ if(done)return; if(b.dataset.s===q.answer){ b.classList.add('right'); $('sl').textContent=q.answer; reveal(true);} else { b.classList.add('wrong'); wrong(); } });
+  if(q.kind==='mc') el.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ if(done)return; if(b.textContent===q.answer){ b.classList.add('right'); reveal(true);} else { b.classList.add('wrong'); wrong(); } });
+}
+
+/* PRACTICE */
+let speedTimer=null;
+function showMenu(){ clearInterval(speedTimer); $('menu').classList.remove('hidden'); $('gameArea').classList.add('hidden'); }
+const back=()=>`<div class="row" style="justify-content:flex-start"><button class="btn alt" id="bk" style="font-size:.95rem;padding:7px 12px">◀ Games</button></div>`;
+function done(msg,again){ $('gameArea').innerHTML=back()+`<div style="font-size:3rem">🏆</div><div class="score">${msg}</div><div class="row"><button class="btn go" id="again">Play again</button></div>`; $('bk').onclick=showMenu; $('again').onclick=again; }
+function rounds(gen,count,again){ let i=0,right=0;
+  const next=()=>{ $('gameArea').innerHTML=back()+`<div class="progress">${i+1} of ${count} · ⭐ ${right}</div><div class="bar"><div style="width:${i/count*100}%"></div></div><div id="qa"></div>`; $('bk').onclick=showMenu;
+    ask($('qa'),gen(),ok=>{ if(ok)right++; i++; if(i<count) next(); else done(`⭐ ${right} of ${count} on the first try`,again); }); };
+  next(); }
+document.querySelectorAll('.game').forEach(b=>b.onclick=()=>{ $('menu').classList.add('hidden'); $('gameArea').classList.remove('hidden');
+  const g=b.dataset.game;
+  if(g==='equal') { const f=()=>rounds(qEqual,10,f); f(); }
+  if(g==='compare') { const f=()=>rounds(qCompare,10,f); f(); }
+  if(g==='half') { const f=()=>rounds(qHalf,10,f); f(); }
+  if(g==='speed') startSpeed(); });
+function startSpeed(){ let t=60,score=0,streak=0,best=0;
+  $('gameArea').innerHTML=back()+`<div class="timer" id="tm">60</div><div class="progress" id="sc">✅ 0 &nbsp; 🔥 0</div><div id="qa"></div>`; $('bk').onclick=showMenu;
+  const next=()=>{ if(t<=0)return; const q=pickOne([qCompare,qHalf,qCompare,qEqual])(); q.why=''; q.bars=[];
+    ask($('qa'),q,ok=>{ if(ok){score++;streak++;best=Math.max(best,streak);} else streak=0; if($('sc')) $('sc').innerHTML=`✅ ${score} &nbsp; 🔥 ${streak}`; next(); },{once:true}); };
+  next(); clearInterval(speedTimer);
+  speedTimer=setInterval(()=>{ t--; if($('tm')) $('tm').textContent=t; if(t<=0){ clearInterval(speedTimer); done(`⚡ ${score} correct! Best streak: ${best}`,startSpeed);} },1000); }
+
+/* QUIZ: study-guide style questions + generated ones */
+const GUIDE=[
+ {kind:'mc',html:`<div class="prompt">Which fraction is equivalent to ${fr(2,3)}?</div>`,options:['8/12','2/6','1/2','4/5'],answer:'8/12',why:`2×4 = 8 and 3×4 = 12.`,bars:[[2,3],[8,12]]},
+ {kind:'mc',html:`<div class="prompt">Enessa pours ${fr(10,12)} quart of lemonade. How much is that?</div>`,options:['5/6 quart','5/12 quart','2/12 quart','2/6 quart'],answer:'5/6 quart',why:`Divide top and bottom by 2.`,bars:[[10,12],[5,6]]},
+ {kind:'mc',html:`<div class="prompt">Which fraction is greater than ${fr(4,5)}?</div>`,options:['5/8','9/10','4/12','3/4'],answer:'9/10',why:`${fr(4,5)} = ${fr(8,10)}, and 9/10 is more.`,bars:[[8,10],[9,10]]},
+ {kind:'mc',html:`<div class="prompt">Which fraction is less than ${fr(3,7)}?</div>`,options:['2/10','3/6','5/8','2/3'],answer:'2/10',why:`3/6 is exactly ½, and 5/8 and 2/3 are more than ½. Only 2/10 is small enough.`,bars:[[2,10]]},
+ {kind:'mc',html:`<div class="prompt">Kwame lives ${fr(5,6)} mile from school and Marco lives ${fr(10,12)} mile. Who lives farther?</div>`,options:['Kwame','Marco','Same distance'],answer:'Same distance',why:`${fr(5,6)} = ${fr(10,12)}.`,bars:[[5,6],[10,12]]},
+ {kind:'mc',html:`<div class="prompt">Aidan uses ${fr(4,8)} of his stickers and Chloe uses ${fr(4,12)}. Who used more?</div>`,options:['Aidan','Chloe','Same amount'],answer:'Aidan',why:`${fr(4,8)} is exactly ½ and ${fr(4,12)} is less than ½.`,bars:[[4,8],[4,12]]},
+];
+function makeQuiz(){ return shuffle([...shuffle(GUIDE).slice(0,4), qEqual(), qEqual(), qCompare(), qCompare(), qHalf(), qHalf()]); }
+function quizIntro(){ $('quizCard').innerHTML=`<div style="font-size:3rem">📝</div><div class="score">Practice Quiz</div><div class="prompt">10 questions, one try each, like a real test.</div><div class="row"><button class="btn go" id="qs">Start ▶</button></div>`; $('qs').onclick=()=>runQuiz(makeQuiz()); }
+function runQuiz(qs){ let i=0,right=0; const missed=[];
+  const next=()=>{ $('quizCard').innerHTML=`<div class="progress">Question ${i+1} of ${qs.length}</div><div class="bar"><div style="width:${i/qs.length*100}%"></div></div><div id="qq"></div>`;
+    ask($('qq'),qs[i],ok=>{ if(ok)right++; else missed.push(qs[i]); i++; if(i<qs.length) next(); else results(); },{once:true}); };
+  const results=()=>{ const pct=right/qs.length; const stars=pct===1?'⭐⭐⭐':pct>=.8?'⭐⭐':pct>=.5?'⭐':'💪';
+    $('quizCard').innerHTML=`<div class="stars">${stars}</div><div class="score">${right} of ${qs.length} right</div><div class="prompt">${pct===1?'Perfect!':pct>=.8?'Great work!':'Keep practicing. You can do it!'}</div><div class="row">${missed.length?`<button class="btn go" id="rm">Retry the ${missed.length} missed</button>`:''}<button class="btn alt" id="nq">New quiz</button></div>`;
+    if(missed.length) $('rm').onclick=()=>runQuiz(shuffle(missed)); $('nq').onclick=()=>runQuiz(makeQuiz()); };
+  next(); }
+</script>
+</body>
+</html>
